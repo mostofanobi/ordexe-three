@@ -1,7 +1,6 @@
 "use client";
 
-import React, { useRef } from "react";
-import { gsap, useGSAP } from "@/lib/gsap";
+import React from "react";
 import { RiveCanvas } from "./RiveCanvas";
 
 const FEATURES = [
@@ -34,29 +33,8 @@ const FEATURES = [
 const ROWS = [FEATURES.slice(0, 2), FEATURES.slice(2, 4)];
 
 export function Product() {
-  const sectionRef = useRef<HTMLElement>(null);
-
-  useGSAP(
-    () => {
-      gsap.from(".feat-row", {
-        y: 20,
-        opacity: 0,
-        duration: 0.7,
-        stagger: 0.1,
-        ease: "power2.out",
-        scrollTrigger: {
-          trigger: ".feat-grid",
-          start: "top 82%",
-          once: true,
-        },
-        clearProps: "transform",
-      });
-    },
-    { scope: sectionRef }
-  );
-
   return (
-    <section id="product" ref={sectionRef} className="bg-background">
+    <section id="product" className="bg-background">
       <div className="mx-auto max-w-[1280px] border-x-[0.5px] border-border">
         <div className="px-6 sm:px-10 pt-20 pb-14 border-b-[0.5px] border-border">
           <span className="inline-flex items-center gap-2 text-[12.5px] font-medium text-ink-secondary">

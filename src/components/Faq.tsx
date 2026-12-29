@@ -1,87 +1,43 @@
 "use client";
 
-import React, { useRef, useState } from "react";
-import { gsap, useGSAP } from "@/lib/gsap";
+import React, { useState } from "react";
 
 const FAQS = [
   {
-    q: "How quickly can we launch our first underwriting or onboarding flow?",
-    a: "Most teams connect their initial data sources, configure natural-language policies, and run shadow decisions in days rather than quarters — with no heavy engineering sprint required.",
+    q: "Is Ordexe free?",
+    a: "Yes. The Basic plan is free forever and needs no card. Paid plans raise the limits on orders and product images, and add features such as connecting your own domain. See Pricing for details.",
   },
   {
-    q: "What data sources does Rekord connect to?",
-    a: "Rekord pulls and cross-checks credit bureaus, company registries, financial documents, open banking feeds, sanctions/PEP lists, and adverse media inside one unified context graph.",
+    q: "How do my customers place an order?",
+    a: "They open your store link, add products to their bag and check out with their name and phone number. No app or account is needed. The order is saved in your dashboard and sent to your WhatsApp.",
   },
   {
-    q: "Can risk and credit teams update policies without waiting on engineering?",
-    a: "Yes. Write and update rules in plain natural language, preview their impact before publishing, and maintain full version history across every policy change.",
+    q: "Do my customers need WhatsApp?",
+    a: "It helps, but it isn't required. Every order is saved in your dashboard the moment the customer checks out. Customers with WhatsApp then tap once to send you the order details, and you can reply to confirm.",
   },
   {
-    q: "How do you handle auditability and regulatory compliance?",
-    a: "Every data point, policy evaluation, AI agent step, and human override is recorded with a complete lineage back to its source — giving regulators, auditors, and boards a defensible trail.",
+    q: "Do you take a commission on my sales?",
+    a: "No. Ordexe charges no commission or transaction fees. Your customers pay you cash on delivery.",
   },
   {
-    q: "Does Rekord replace our human analysts?",
-    a: "No. Rekord automates repetitive collection, verification, and routine checks so analysts can focus their judgment on nuanced or edge cases — with all context already gathered.",
+    q: "Can I use my own domain?",
+    a: "Every store gets a free address at yourstore.ordexe.app. On the Pro plan you can also connect a domain you own, such as www.yourshop.com.",
   },
   {
-    q: "Can we integrate Rekord with our existing core banking or CRM stack?",
-    a: "Yes. Rekord connects via REST APIs and webhooks so decisions, case statuses, and verified entity profiles sync smoothly with your existing systems.",
+    q: "What happens when I reach 30 orders on Basic?",
+    a: "Your shoppers can still order: nothing is turned away. But the orders after the 30th, in each 30-day period (counted from the day your plan started), are locked: you see that they are there and their total, and they open when you upgrade to Pro.",
+  },
+  {
+    q: "Can my staff help manage the store?",
+    a: "Yes, on the Growth plan. Invite staff from your store settings. Basic and Pro are for you alone, and Growth has no limit on staff accounts.",
   },
 ];
 
 export function Faq() {
-  const sectionRef = useRef<HTMLElement>(null);
   const [openIdx, setOpenIdx] = useState<number | null>(0);
 
-  useGSAP(
-    () => {
-      gsap.from(".faq-row", {
-        y: 16,
-        opacity: 0,
-        duration: 0.55,
-        stagger: 0.06,
-        ease: "power2.out",
-        scrollTrigger: { trigger: ".faq-list", start: "top 85%", once: true },
-        clearProps: "transform",
-      });
-    },
-    { scope: sectionRef },
-  );
-
-  // Open and close: height, fade and slide run together.
-  useGSAP(
-    () => {
-      const still = window.matchMedia(
-        "(prefers-reduced-motion: reduce)",
-      ).matches;
-      gsap.utils.toArray<HTMLElement>(".faq-panel").forEach((panel, idx) => {
-        const open = idx === openIdx;
-        gsap.to(panel, {
-          height: open ? "auto" : 0,
-          duration: still ? 0 : 0.3,
-          ease: "power3.out",
-          overwrite: "auto",
-        });
-        gsap.to(panel, {
-          autoAlpha: open ? 1 : 0,
-          duration: still ? 0 : open ? 0.25 : 0.15,
-          ease: "power1.out",
-          overwrite: "auto",
-        });
-        gsap.to(panel.firstElementChild, {
-          y: open ? 0 : -8,
-          duration: still ? 0 : 0.3,
-          ease: "power3.out",
-          overwrite: "auto",
-        });
-      });
-    },
-    { scope: sectionRef, dependencies: [openIdx] },
-  );
-
   return (
-    <section id="faq" ref={sectionRef} className="bg-background">
+    <section id="faq" className="bg-background">
       <div className="mx-auto max-w-[1280px] border-x-[0.5px] border-border">
         <div className="grid grid-cols-1 lg:grid-cols-12">
           {/* Left heading column */}
@@ -91,7 +47,7 @@ export function Faq() {
               FAQ
             </span>
             <h2 className="mt-4 text-[30px] sm:text-[38px] font-normal leading-[1.12] tracking-[-0.028em] text-foreground">
-              Frequently asked questions
+              Common Questions
             </h2>
           </div>
 
@@ -102,7 +58,7 @@ export function Faq() {
               return (
                 <div
                   key={item.q}
-                  className={`faq-row ${isOpen ? "bg-surface-subtle" : ""}`}
+                  className={`faq-row transition-colors duration-200 ${isOpen ? "bg-surface-subtle" : "bg-transparent"}`}
                 >
                   <button
                     type="button"
@@ -111,13 +67,13 @@ export function Faq() {
                     aria-controls={`faq-panel-${idx}`}
                     className="group flex w-full items-center justify-between gap-6 px-6 sm:px-10 py-6 text-left hover:bg-surface-subtle cursor-pointer"
                   >
-                    <span className="text-[16px] sm:text-[17.5px] font-normal leading-[1.35] text-foreground">
+                    <span className="font-display text-[17px] sm:text-[18.5px] font-normal leading-[1.35] text-foreground">
                       {item.q}
                     </span>
                     <svg
                       aria-hidden="true"
                       viewBox="0 0 16 16"
-                      className={`h-4 w-4 shrink-0 transition duration-300 ease-out ${
+                      className={`h-4 w-4 shrink-0 transition-transform duration-200 ease-in-out ${
                         isOpen
                           ? "rotate-180 text-foreground"
                           : "text-ink-muted group-hover:text-foreground"
@@ -131,17 +87,17 @@ export function Faq() {
                       <path d="M3.5 6 8 10.5 12.5 6" />
                     </svg>
                   </button>
-                  {/* Initial styles never change, so GSAP stays in control afterwards */}
                   <div
                     id={`faq-panel-${idx}`}
-                    className="faq-panel overflow-hidden"
-                    style={{
-                      height: idx === 0 ? "auto" : 0,
-                      visibility: idx === 0 ? "visible" : "hidden",
-                    }}
+                    aria-hidden={!isOpen}
+                    className={`grid transition-[grid-template-rows] duration-200 ease-in-out motion-reduce:transition-none ${
+                      isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+                    }`}
                   >
-                    <div className="px-6 sm:px-10 pb-6 pr-16 max-w-2xl text-[15px] leading-[1.65] text-ink-secondary">
-                      {item.a}
+                    <div className="min-h-0 overflow-hidden">
+                      <div className="px-6 sm:px-10 pb-6 pr-16 max-w-2xl text-[15px] leading-[1.65] text-ink-secondary">
+                        {item.a}
+                      </div>
                     </div>
                   </div>
                 </div>

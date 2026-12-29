@@ -1,8 +1,7 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import { useState } from "react";
 import { Check, Flame } from "lucide-react";
-import { gsap, useGSAP } from "@/lib/gsap";
 
 type Billing = "monthly" | "yearly";
 
@@ -72,27 +71,11 @@ const PLANS: Plan[] = [
 ];
 
 export function Pricing() {
-  const sectionRef = useRef<HTMLElement>(null);
   const [billing, setBilling] = useState<Billing>("yearly");
-
-  useGSAP(
-    () => {
-      gsap.from(".price-val", {
-        y: 6,
-        opacity: 0,
-        duration: 0.28,
-        ease: "power2.out",
-        overwrite: "auto",
-        clearProps: "transform",
-      });
-    },
-    { scope: sectionRef, dependencies: [billing] }
-  );
 
   return (
     <section
       id="pricing"
-      ref={sectionRef}
       className="w-full bg-background text-foreground"
     >
       <div className="mx-auto max-w-[1280px] border-x-[0.5px] border-border">
@@ -171,7 +154,7 @@ export function Pricing() {
 
                   {/* Price */}
                   <div className="price-val mt-5 flex items-baseline gap-1">
-                    <span className="tabular-nums text-[46px] sm:text-[52px] font-medium leading-none tracking-[-0.03em] text-foreground">
+                    <span className="tabular-nums text-[46px] sm:text-[52px] font-display leading-none tracking-[-0.03em] text-foreground">
                       {price}
                     </span>
                     {price !== "৳0" && (
@@ -210,11 +193,9 @@ export function Pricing() {
                 </div>
 
                 <a
-                  href="#demo"
-                  className={`mt-10 flex w-full items-center justify-center rounded-[6px] px-5 py-3 text-[14px] font-medium transition-colors ${
-                    isPopular
-                      ? "bg-accent text-white hover:bg-accent-hover"
-                      : "border-[0.5px] border-border bg-surface-subtle text-foreground hover:border-border-strong hover:bg-surface"
+                  href="https://ordexe.app/signin"
+                  className={`mt-10 w-full px-5 py-3 text-[14px] ${
+                    isPopular ? "btn-primary" : "btn-secondary"
                   }`}
                 >
                   {plan.cta}
@@ -226,9 +207,11 @@ export function Pricing() {
 
         {/* Footnote */}
         <p className="mx-auto max-w-2xl px-6 sm:px-10 py-8 text-center text-[12.5px] leading-[1.6] text-ink-muted">
-          Monthly = 30 days, yearly = 365 days. A 2–3.3% processing charge is added on the payment page, depending on the method. No automatic renewals: we email an invoice before your plan ends.{" "}
+          Monthly = 30 days, yearly = 365 days. A 2–3.3% processing charge is
+          added on the payment page, depending on the method. No automatic
+          renewals: we email an invoice before your plan ends.{" "}
           <a
-            href="#faq"
+            href="https://ordexe.app/refund"
             className="text-foreground underline underline-offset-4 hover:text-accent transition-colors"
           >
             Refund policy

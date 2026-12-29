@@ -29,12 +29,34 @@
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
   --color-accent-soft: var(--accent-soft);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-wagram);
+  --font-mono: var(--font-azeret-mono);
 }
 
 html,
 body {
   background-color: var(--bg);
   color: var(--ink);
+}
+
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-accent font-medium text-white cursor-pointer transition-all duration-200 shadow-[0_1px_2px_rgba(24,119,242,0.28),0_4px_12px_-2px_rgba(24,119,242,0.32),inset_0_1px_0_rgba(255,255,255,0.22)] hover:-translate-y-[1px] hover:bg-accent-hover hover:shadow-[0_2px_4px_rgba(24,119,242,0.32),0_8px_18px_-4px_rgba(24,119,242,0.38),inset_0_1px_0_rgba(255,255,255,0.26)] active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 focus-visible:ring-offset-2;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border-[0.5px] border-border-strong bg-surface font-medium text-foreground cursor-pointer transition-all duration-200 shadow-[0_1px_2px_rgba(16,24,40,0.05)] hover:-translate-y-[1px] hover:border-ink-soft hover:bg-surface-subtle hover:shadow-[0_4px_10px_-4px_rgba(16,24,40,0.12)] active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/30 focus-visible:ring-offset-2;
+  }
 }

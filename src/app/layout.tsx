@@ -1,30 +1,38 @@
 import type { Metadata } from "next";
-import { Google_Sans, Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
+import { Inter, Azeret_Mono } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Google_Sans({
-  variable: "--font-geist-sans",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
   display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const wagram = localFont({
+  src: "../../public/fonts/Wagram_Light.woff2",
+  variable: "--font-wagram",
+  weight: "400",
+  display: "swap",
+});
+
+const azeretMono = Azeret_Mono({
+  variable: "--font-azeret-mono",
   subsets: ["latin"],
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Rekord",
+  title: "Ordexe - Your online store, with orders on WhatsApp",
   description:
-    "Banks and fintechs use Rekord to automate underwriting, onboard customers faster, and catch more fraud in one simple, intelligent platform.",
+    "Launch a mobile-friendly online store in minutes, manage your catalog, and receive customer orders directly in your WhatsApp inbox, with no commissions or transaction fees.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} scroll-smooth antialiased`}
+      className={`${inter.variable} ${wagram.variable} ${azeretMono.variable} scroll-smooth antialiased`}
     >
       <body className="min-h-screen bg-background text-foreground font-sans overflow-x-clip selection:bg-accent selection:text-foreground">
         {children}
