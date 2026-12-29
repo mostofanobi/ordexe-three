@@ -3,7 +3,7 @@ import { ArrowRight } from "lucide-react";
 
 export function Cta() {
   return (
-    <section id="demo" className="bg-background">
+    <section id="demo" className="sm:px-6 md:px-10 lg:px-16">
       <div className="mx-auto max-w-7xl border-x-[0.5px] border-border relative overflow-hidden min-h-[380px] sm:min-h-[420px] flex items-center justify-center illustration-grid">
         <div className="relative z-10 max-w-2xl px-6 py-20 text-center">
           <h2 className="text-[32px] sm:text-[46px] font-normal leading-[1.08] tracking-[-0.03em] text-foreground">
@@ -38,7 +38,7 @@ export function Footer() {
   return (
     <footer
       id="footer"
-      className="relative z-0 md:sticky md:bottom-0 w-full bg-accent text-white"
+      className="relative z-0 md:sticky md:bottom-0 w-full bg-accent text-white sm:px-6 md:px-10 lg:px-16"
     >
       <div className="mx-auto max-w-7xl border-x-[0.5px] border-white/20 px-6 sm:px-10 py-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">

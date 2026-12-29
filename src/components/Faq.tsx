@@ -37,8 +37,8 @@ export function Faq() {
   const [openIdx, setOpenIdx] = useState<number | null>(0);
 
   return (
-    <section id="faq" className="bg-background">
-      <div className="mx-auto max-w-7xl border-x-[0.5px] border-border">
+    <section id="faq" className="sm:px-6 md:px-10 lg:px-16">
+      <div className="mx-auto max-w-7xl border-x-[0.5px] border-border bg-background">
         <div className="grid grid-cols-1 lg:grid-cols-12">
           {/* Left heading column */}
           <div className="lg:col-span-4 px-6 sm:px-10 py-16 lg:py-20 lg:border-r-[0.5px] border-b-[0.5px] lg:border-b-0 border-border">

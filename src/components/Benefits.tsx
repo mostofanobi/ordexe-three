@@ -29,8 +29,8 @@ const ROWS = [BENEFITS.slice(0, 2), BENEFITS.slice(2, 4)];
 
 export function Benefits() {
   return (
-    <section id="benefits" className="bg-background">
-      <div className="mx-auto max-w-7xl border-x-[0.5px] border-border">
+    <section id="benefits" className="sm:px-6 md:px-10 lg:px-16">
+      <div className="mx-auto max-w-7xl border-x-[0.5px] border-border bg-background">
         <div className="px-6 sm:px-10 pt-20 pb-14 border-b-[0.5px] border-border">
           <span className="inline-flex items-center gap-2 text-[12.5px] font-medium text-ink-secondary">
             <span className="h-1.5 w-1.5 rounded-full bg-accent" />

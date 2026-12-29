@@ -74,8 +74,11 @@ export function Pricing() {
   const [billing, setBilling] = useState<Billing>("yearly");
 
   return (
-    <section id="pricing" className="w-full bg-background text-foreground">
-      <div className="mx-auto max-w-7xl border-x-[0.5px] border-border">
+    <section
+      id="pricing"
+      className="w-full text-foreground sm:px-6 md:px-10 lg:px-16"
+    >
+      <div className="mx-auto max-w-7xl border-x-[0.5px] border-border bg-background">
         {/* Header + billing toggle */}
         <div className="px-6 sm:px-10 pt-20 pb-14 text-center border-b-[0.5px] border-border">
           <span className="inline-flex items-center gap-2 text-[12.5px] font-medium text-ink-secondary">

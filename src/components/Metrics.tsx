@@ -62,8 +62,11 @@ export function Metrics() {
   );
 
   return (
-    <section ref={sectionRef} className="bg-background">
-      <div className="mx-auto max-w-7xl border-x-[0.5px] border-border">
+    <section
+      ref={sectionRef}
+      className="sm:px-6 md:px-10 lg:px-16"
+    >
+      <div className="mx-auto max-w-7xl border-x-[0.5px] border-border bg-background">
         <div className="grid grid-cols-1 md:grid-cols-3 divide-y-[0.5px] md:divide-y-0 md:divide-x-[0.5px] divide-border">
           {METRICS.map((m) => (
             <div key={m.label} className="px-6 py-12 sm:py-16 text-center">

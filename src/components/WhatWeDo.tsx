@@ -142,9 +142,13 @@ export function WhatWeDo() {
     : null;
 
   return (
-    <section ref={root} id="how-it-works" className="bg-background">
+    <section
+      ref={root}
+      id="how-it-works"
+      className="sm:px-6 md:px-10 lg:px-16"
+    >
       {/* Intro header band */}
-      <div className="mx-auto max-w-7xl border-x-[0.5px] border-border border-b-[0.5px] px-6 sm:px-10 py-20 sm:py-28">
+      <div className="mx-auto max-w-7xl border-x-[0.5px] border-border border-b-[0.5px] bg-background px-6 sm:px-10 py-20 sm:py-28">
         <span className="inline-flex items-center gap-2 text-[12.5px] font-medium text-ink-secondary">
           <span className="h-1.5 w-1.5 rounded-full bg-accent" />
           How It Works
@@ -157,7 +161,7 @@ export function WhatWeDo() {
       {/* Sticky 2-column vertical-rail showcase */}
       <div
         id="product-stack"
-        className="mx-auto max-w-7xl border-x-[0.5px] border-border"
+        className="mx-auto max-w-7xl border-x-[0.5px] border-border bg-background"
       >
         <div ref={grid} className="grid grid-cols-1 lg:grid-cols-12">
           {/* Left sticky rail */}

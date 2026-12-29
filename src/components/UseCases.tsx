@@ -19,7 +19,7 @@ const CASES = [
 
 export function UseCases() {
   return (
-    <section id="use-cases" className="bg-background">
+    <section id="use-cases" className="bg-background sm:px-6 md:px-10 lg:px-16">
       <div className="mx-auto max-w-7xl border-x-[0.5px] border-border">
         <div className="px-6 sm:px-10 pt-20 pb-14 text-center border-b-[0.5px] border-border">
           <span className="inline-flex items-center gap-2 text-[12.5px] font-medium text-ink-secondary">
