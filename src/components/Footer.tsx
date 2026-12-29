@@ -4,7 +4,7 @@ import { ArrowRight } from "lucide-react";
 export function Cta() {
   return (
     <section id="demo" className="bg-background">
-      <div className="mx-auto max-w-7xl border-x-[0.5px] border-border relative overflow-hidden min-h-[380px] sm:min-h-[420px] flex items-center justify-center bg-background">
+      <div className="mx-auto max-w-7xl border-x-[0.5px] border-border relative overflow-hidden min-h-[380px] sm:min-h-[420px] flex items-center justify-center illustration-grid">
         <div className="relative z-10 max-w-2xl px-6 py-20 text-center">
           <h2 className="text-[32px] sm:text-[46px] font-normal leading-[1.08] tracking-[-0.03em] text-foreground">
             Ready to launch your store?

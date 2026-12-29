@@ -13,6 +13,18 @@
   --accent: #1877f2;
   --accent-hover: #166fe5;
   --accent-soft: #dce9fd;
+  --color-grid-major: rgba(204, 212, 224, 0.55);
+  --color-grid-minor: rgba(221, 227, 236, 0.42);
+  --hl-ink: var(--ink);
+  --hl-graphite: var(--ink-secondary);
+  --hl-mute: var(--ink-muted);
+  --hl-grid: var(--border);
+  --hl-surface-0: var(--surface);
+  --hl-surface-1: var(--bg);
+  --hl-surface-2: var(--surface-subtle);
+  --hl-surface-3: var(--border);
+  --hl-accent: var(--accent);
+  --hl-accent-tint: var(--accent-soft);
 }
 
 @theme inline {
@@ -58,5 +70,31 @@ body {
 
   .btn-secondary {
     @apply inline-flex items-center justify-center gap-2 rounded-full border-[0.5px] border-border-strong bg-surface font-medium text-foreground cursor-pointer transition-all duration-200 shadow-[0_1px_2px_rgba(16,24,40,0.05)] hover:-translate-y-[1px] hover:border-ink-soft hover:bg-surface-subtle hover:shadow-[0_4px_10px_-4px_rgba(16,24,40,0.12)] active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/30 focus-visible:ring-offset-2;
+  }
+
+  .illustration-grid {
+    position: relative;
+    isolation: isolate;
+    background-color: var(--surface-subtle);
+  }
+
+  .illustration-grid::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image: repeating-linear-gradient(
+      -30deg,
+      rgba(148, 163, 184, 0.13) 0px,
+      rgba(148, 163, 184, 0.13) 1px,
+      transparent 1px,
+      transparent 5px
+    );
+  }
+
+  .illustration-grid > * {
+    position: relative;
+    z-index: 1;
   }
 }

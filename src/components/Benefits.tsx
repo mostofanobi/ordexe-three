@@ -1,29 +1,25 @@
 "use client";
 
-import { RiveCanvas } from "./RiveCanvas";
+import { LiniqoFigure } from "./LiniqoFigure";
 
 const BENEFITS = [
   {
-    src: "/assets/benefit-1.riv",
-    stateMachine: "main",
+    id: "checkout-counter",
     title: "Orders straight to WhatsApp.",
     desc: "Shoppers check out on your store and the order arrives in your WhatsApp with the items, total and customer details, ready to confirm. Every order is also saved in your dashboard.",
   },
   {
-    src: "/assets/benefit-2.riv",
-    stateMachine: "State Machine 1",
+    id: "parcels",
     title: "Your catalog, organized.",
     desc: "Add products with photos, variants, prices and stock, group them into categories, and import or export your catalog as CSV.",
   },
   {
-    src: "/assets/benefit-3.riv",
-    stateMachine: "State Machine 1",
+    id: "budget-envelopes",
     title: "Discounts and delivery your way.",
     desc: "Create coupon codes, automatic order value discounts and free delivery offers, and set delivery options with their own fees.",
   },
   {
-    src: "/assets/benefit-4.riv",
-    stateMachine: "State Machine 1",
+    id: "attribution-paths",
     title: "Your store, your domain.",
     desc: "Every store gets its own address at yourstore.ordexe.app. Customize the banner, sections and menu on any plan, and connect a domain you own on Pro.",
   },
@@ -57,14 +53,15 @@ export function Benefits() {
                 rowIdx === 0 ? "border-b-[0.5px] border-border" : ""
               }`}
             >
-              {/* Left image */}
-              <div className="order-1 md:order-1 w-full h-[260px] sm:h-[320px] lg:h-[380px] bg-surface-subtle border-b-[0.5px] md:border-r-[0.5px] border-border overflow-hidden">
-                <RiveCanvas
-                  src={left.src}
-                  stateMachines={left.stateMachine}
-                  fit="contain"
-                  ariaLabel={left.title}
-                />
+              {/* Left illustration */}
+              <div className="order-1 md:order-1 w-full illustration-grid border-b-[0.5px] md:border-r-[0.5px] border-border overflow-hidden flex items-center justify-center">
+                <div className="w-full scale-[1.14] origin-center">
+                  <LiniqoFigure
+                    id={left.id}
+                    label={left.title}
+                    className="w-full"
+                  />
+                </div>
               </div>
 
               {/* Left copy */}
@@ -77,14 +74,15 @@ export function Benefits() {
                 </p>
               </div>
 
-              {/* Right image */}
-              <div className="order-3 md:order-2 w-full h-[260px] sm:h-[320px] lg:h-[380px] bg-surface-subtle border-b-[0.5px] border-border overflow-hidden">
-                <RiveCanvas
-                  src={right.src}
-                  stateMachines={right.stateMachine}
-                  fit="contain"
-                  ariaLabel={right.title}
-                />
+              {/* Right illustration */}
+              <div className="order-3 md:order-2 w-full illustration-grid border-b-[0.5px] border-border overflow-hidden flex items-center justify-center">
+                <div className="w-full scale-[1.14] origin-center">
+                  <LiniqoFigure
+                    id={right.id}
+                    label={right.title}
+                    className="w-full"
+                  />
+                </div>
               </div>
 
               {/* Right copy */}

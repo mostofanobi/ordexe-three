@@ -53,14 +53,14 @@ export function UseCases() {
                 </a>
               </div>
 
-              <div className="w-full aspect-[16/11] border-t-[0.5px] border-border bg-surface-subtle overflow-hidden flex items-center justify-center p-4 sm:p-6">
+              <div className="w-full aspect-[16/11] border-t-[0.5px] border-border illustration-grid overflow-hidden flex items-center justify-center">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={c.src}
                   alt={c.alt}
                   width={1000}
                   height={1000}
-                  className="h-full w-auto max-w-full object-contain block"
+                  className="h-full w-auto max-w-full object-contain block scale-[1.16] origin-center"
                 />
               </div>
             </div>

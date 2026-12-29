@@ -5,7 +5,7 @@ import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ScrollToPlugin } from "gsap/ScrollToPlugin";
-import { RiveCanvas } from "./RiveCanvas";
+import { LiniqoFigure } from "./LiniqoFigure";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger, ScrollToPlugin);
 
@@ -17,8 +17,7 @@ interface PanelItem {
   label: string;
   headline: string;
   desc: string;
-  rivSrc: string;
-  stateMachine: string;
+  liniqoId: string;
 }
 
 const PANELS: PanelItem[] = [
@@ -28,8 +27,7 @@ const PANELS: PanelItem[] = [
     label: "Create your store",
     headline: "Set up your storefront in minutes.",
     desc: "Pick a name, upload a logo, choose your brand color, and get a shareable link at yourstore.ordexe.app.",
-    rivSrc: "/assets/feature-1.riv",
-    stateMachine: "State Machine 1",
+    liniqoId: "onboarding-checklist",
   },
   {
     id: "wd-products",
@@ -37,8 +35,7 @@ const PANELS: PanelItem[] = [
     label: "Add products",
     headline: "Build your catalog and go live instantly.",
     desc: "Add your products with photos, pricing, variants, and categories. Your catalog updates in real time on your store link.",
-    rivSrc: "/assets/feature-2.riv",
-    stateMachine: "State Machine 1",
+    liniqoId: "product-gallery-tiles",
   },
   {
     id: "wd-whatsapp",
@@ -46,8 +43,7 @@ const PANELS: PanelItem[] = [
     label: "Get orders on WhatsApp",
     headline: "Every order lands straight in your inbox.",
     desc: "Customers browse your store, add to cart, and place orders. The complete order arrives neatly formatted in your WhatsApp.",
-    rivSrc: "/assets/feature-3.riv",
-    stateMachine: "State Machine 1",
+    liniqoId: "app-store-phones",
   },
   {
     id: "wd-customers",
@@ -55,8 +51,7 @@ const PANELS: PanelItem[] = [
     label: "Manage your customers",
     headline: "Turn shoppers into repeat buyers.",
     desc: "Every customer who orders is saved with their order count and total spent. Message them on WhatsApp in one tap.",
-    rivSrc: "/assets/feature-4.riv",
-    stateMachine: "State Machine 1",
+    liniqoId: "analytics-bars",
   },
 ];
 
@@ -114,17 +109,15 @@ export function WhatWeDo() {
         );
       });
 
-      // Pin the sidebar under the header (desktop only)
-      gsap.matchMedia().add("(min-width: 1024px)", () => {
-        ScrollTrigger.create({
-          trigger: grid.current,
-          pin: rail.current,
-          pinSpacing: false,
-          start: `top ${HEADER_OFFSET}px`,
-          end: () => `bottom ${HEADER_OFFSET + rail.current!.offsetHeight}px`,
-          invalidateOnRefresh: true,
-        });
+      // Keep ScrollTrigger measurements accurate if embed heights change
+      const ro = new ResizeObserver(() => {
+        ScrollTrigger.refresh();
       });
+      if (grid.current) ro.observe(grid.current);
+
+      return () => {
+        ro.disconnect();
+      };
     },
     { scope: root },
   );
@@ -169,7 +162,7 @@ export function WhatWeDo() {
         <div ref={grid} className="grid grid-cols-1 lg:grid-cols-12">
           {/* Left sticky rail */}
           <aside className="hidden lg:block lg:col-span-4 border-r-[0.5px] border-border">
-            <div ref={rail} className="px-10 py-16 space-y-9">
+            <div ref={rail} className="sticky top-[68px] px-10 py-16 space-y-9">
               {PHASES.map((group) => {
                 const isGroupActive = activePhase === group.name;
                 return (
@@ -181,7 +174,7 @@ export function WhatWeDo() {
                       className="absolute inset-y-0 left-0 w-[2px] origin-top bg-accent"
                     />
                     <p
-                      className={`font-semibold text-[11px] uppercase tracking-[0.12em] transition-colors duration-300 ${
+                      className={`font-semibold text-[10px] uppercase tracking-[0.12em] transition-colors duration-300 ${
                         isGroupActive ? "text-accent" : "text-ink-muted"
                       }`}
                     >
@@ -236,14 +229,15 @@ export function WhatWeDo() {
                   </p>
                 </div>
 
-                {/* Full-width Rive canvas */}
-                <div className="w-full h-[300px] sm:h-[380px] lg:h-[440px] border-t-[0.5px] border-border bg-surface-subtle overflow-hidden">
-                  <RiveCanvas
-                    src={panel.rivSrc}
-                    stateMachines={panel.stateMachine}
-                    fit="cover"
-                    ariaLabel={panel.label}
-                  />
+                {/* Full-width official Liniqo Live interactive illustration */}
+                <div className="w-full h-[320px] sm:h-[400px] lg:h-[460px] border-t-[0.5px] border-border illustration-grid overflow-hidden flex items-center justify-center">
+                  <div className="w-full max-w-[580px] scale-[1.08] -translate-y-[3%] origin-center">
+                    <LiniqoFigure
+                      id={panel.liniqoId}
+                      label={panel.label}
+                      className="w-full"
+                    />
+                  </div>
                 </div>
               </article>
             ))}

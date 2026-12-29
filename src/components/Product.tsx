@@ -1,31 +1,27 @@
 "use client";
 
-import { RiveCanvas } from "./RiveCanvas";
+import { LiniqoFigure } from "./LiniqoFigure";
 
 const FEATURES = [
   {
-    src: "/assets/feature-1.riv",
-    stateMachine: "State Machine 1",
-    title: "Unified data view.",
-    desc: "Every signal Rekord gathers, via APIs or AI agents, is unified into one context graph that understands how data points relate and which entity they belong to. Your team and AI agents work from a single source of truth, not ten.",
+    id: "accordion-panels",
+    title: "Unified storefront view.",
+    desc: "Manage your products, pages, categories, and orders from one clean dashboard built for speed on mobile and desktop.",
   },
   {
-    src: "/assets/feature-2.riv",
-    stateMachine: "State Machine 1",
-    title: "Workflow orchestration.",
-    desc: "Design, run, and change any decision process yourself. Connect data, policy, AI agents, and human review in the order you choose.",
+    id: "etl-pipeline",
+    title: "Instant order routing.",
+    desc: "Every checkout flows straight to your dashboard and WhatsApp inbox with items, delivery charges, and customer details ready.",
   },
   {
-    src: "/assets/feature-3.riv",
-    stateMachine: "State Machine 1",
-    title: "Dynamic policy engine.",
-    desc: "Write your policies in natural language. Rekord enforces them consistently, every time, and versions every change.",
+    id: "toggles",
+    title: "Flexible store controls.",
+    desc: "Toggle discounts, delivery zones, custom branding, and staff permissions with zero engineering or plugin headaches.",
   },
   {
-    src: "/assets/feature-4.riv",
-    stateMachine: "State Machine 1",
-    title: "AI case management.",
-    desc: "Rekord handles the routine work and hands your team the cases that need human judgement, with the context already gathered.",
+    id: "cart-abandon",
+    title: "Frictionless checkout.",
+    desc: "Customers add items to their bag and order in seconds with just their name and phone number — no app or account required.",
   },
 ];
 
@@ -41,7 +37,7 @@ export function Product() {
             Product
           </span>
           <h2 className="mt-4 max-w-[740px] text-[32px] sm:text-[42px] font-normal leading-[1.12] tracking-[-0.028em] text-foreground">
-            Powerful building blocks every credit and risk leader needs
+            Powerful building blocks to run your online store
           </h2>
         </div>
 
@@ -53,14 +49,15 @@ export function Product() {
                 rowIdx === 0 ? "border-b-[0.5px] border-border" : ""
               }`}
             >
-              {/* Left image */}
-              <div className="order-1 md:order-1 w-full h-[260px] sm:h-[320px] lg:h-[380px] bg-surface-subtle border-b-[0.5px] md:border-r-[0.5px] border-border overflow-hidden">
-                <RiveCanvas
-                  src={left.src}
-                  stateMachines={left.stateMachine}
-                  fit="contain"
-                  ariaLabel={left.title}
-                />
+              {/* Left illustration */}
+              <div className="order-1 md:order-1 w-full illustration-grid border-b-[0.5px] md:border-r-[0.5px] border-border overflow-hidden flex items-center justify-center">
+                <div className="w-full scale-[1.14] origin-center">
+                  <LiniqoFigure
+                    id={left.id}
+                    label={left.title}
+                    className="w-full"
+                  />
+                </div>
               </div>
 
               {/* Left copy */}
@@ -73,14 +70,15 @@ export function Product() {
                 </p>
               </div>
 
-              {/* Right image */}
-              <div className="order-3 md:order-2 w-full h-[260px] sm:h-[320px] lg:h-[380px] bg-surface-subtle border-b-[0.5px] border-border overflow-hidden">
-                <RiveCanvas
-                  src={right.src}
-                  stateMachines={right.stateMachine}
-                  fit="contain"
-                  ariaLabel={right.title}
-                />
+              {/* Right illustration */}
+              <div className="order-3 md:order-2 w-full illustration-grid border-b-[0.5px] border-border overflow-hidden flex items-center justify-center">
+                <div className="w-full scale-[1.14] origin-center">
+                  <LiniqoFigure
+                    id={right.id}
+                    label={right.title}
+                    className="w-full"
+                  />
+                </div>
               </div>
 
               {/* Right copy */}
