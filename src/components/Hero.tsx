@@ -1,13 +1,12 @@
 "use client";
 
-import React from "react";
 import { ArrowRight } from "lucide-react";
 import { RiveCanvas } from "./RiveCanvas";
 
 export function Hero() {
   return (
     <section id="top" className="bg-background">
-      <div className="mx-auto max-w-[1280px] border-x-[0.5px] border-border pt-16 sm:pt-24">
+      <div className="mx-auto max-w-7xl border-x-[0.5px] border-border pt-16 sm:pt-24">
         <div className="mx-auto max-w-3xl px-5 sm:px-8 text-center">
           <h1 className="hero-in text-4xl sm:text-5xl lg:text-6xl font-light">
             Launch a beautiful, mobile-friendly online store in minutes.

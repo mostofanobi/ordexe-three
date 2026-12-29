@@ -1,6 +1,5 @@
 "use client";
 
-import React from "react";
 import { RiveCanvas } from "./RiveCanvas";
 
 const BENEFITS = [
@@ -35,7 +34,7 @@ const ROWS = [BENEFITS.slice(0, 2), BENEFITS.slice(2, 4)];
 export function Benefits() {
   return (
     <section id="benefits" className="bg-background">
-      <div className="mx-auto max-w-[1280px] border-x-[0.5px] border-border">
+      <div className="mx-auto max-w-7xl border-x-[0.5px] border-border">
         <div className="px-6 sm:px-10 pt-20 pb-14 border-b-[0.5px] border-border">
           <span className="inline-flex items-center gap-2 text-[12.5px] font-medium text-ink-secondary">
             <span className="h-1.5 w-1.5 rounded-full bg-accent" />
@@ -45,7 +44,8 @@ export function Benefits() {
             Built to enable credit and risk teams to do their best work.
           </h2>
           <p className="mt-3 max-w-[560px] text-[16px] leading-[1.55] text-ink-secondary">
-            Rekord handles the operational work so your credit &amp; risk teams don’t have to
+            Rekord handles the operational work so your credit &amp; risk teams
+            don’t have to
           </p>
         </div>
 

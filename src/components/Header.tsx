@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import { useState } from "react";
 import { ArrowRight, Menu, X } from "lucide-react";
 
 const NAV_ITEMS = [
@@ -16,7 +16,7 @@ export function Header() {
     <div className="sticky top-0 z-50">
       {/* Framed 1280px Header */}
       <header className="border-b-[0.5px] border-border bg-background/90 backdrop-blur-md">
-        <div className="mx-auto max-w-[1280px] border-x-[0.5px] border-border flex h-[68px] items-center justify-between px-5 sm:px-8">
+        <div className="mx-auto max-w-7xl border-x-[0.5px] border-border flex h-[68px] items-center justify-between px-5 sm:px-8">
           <a
             href="#top"
             className="inline-flex items-center shrink-0 font-display text-[24px] leading-none tracking-[-0.02em] text-foreground"
@@ -58,7 +58,11 @@ export function Header() {
             className="md:hidden flex h-9 w-9 items-center justify-center rounded-full border-[0.5px] border-border bg-surface text-foreground cursor-pointer"
             aria-label="Toggle menu"
           >
-            {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+            {mobileOpen ? (
+              <X className="h-4 w-4" />
+            ) : (
+              <Menu className="h-4 w-4" />
+            )}
           </button>
         </div>
 

@@ -1,6 +1,5 @@
 "use client";
 
-import React from "react";
 import { ArrowRight } from "lucide-react";
 
 const CASES = [
@@ -21,7 +20,7 @@ const CASES = [
 export function UseCases() {
   return (
     <section id="use-cases" className="bg-background">
-      <div className="mx-auto max-w-[1280px] border-x-[0.5px] border-border">
+      <div className="mx-auto max-w-7xl border-x-[0.5px] border-border">
         <div className="px-6 sm:px-10 pt-20 pb-14 text-center border-b-[0.5px] border-border">
           <span className="inline-flex items-center gap-2 text-[12.5px] font-medium text-ink-secondary">
             <span className="h-1.5 w-1.5 rounded-full bg-accent" />
@@ -34,7 +33,10 @@ export function UseCases() {
 
         <div className="grid grid-cols-1 lg:grid-cols-2 divide-y-[0.5px] lg:divide-y-0 lg:divide-x-[0.5px] divide-border">
           {CASES.map((c) => (
-            <div key={c.title} className="flex flex-col justify-between bg-background">
+            <div
+              key={c.title}
+              className="flex flex-col justify-between bg-background"
+            >
               <div className="p-6 sm:p-9">
                 <h3 className="text-[24px] font-normal tracking-[-0.02em] text-foreground">
                   {c.title}

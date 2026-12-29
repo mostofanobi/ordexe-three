@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import { useState } from "react";
 
 const FAQS = [
   {
@@ -38,7 +38,7 @@ export function Faq() {
 
   return (
     <section id="faq" className="bg-background">
-      <div className="mx-auto max-w-[1280px] border-x-[0.5px] border-border">
+      <div className="mx-auto max-w-7xl border-x-[0.5px] border-border">
         <div className="grid grid-cols-1 lg:grid-cols-12">
           {/* Left heading column */}
           <div className="lg:col-span-4 px-6 sm:px-10 py-16 lg:py-20 lg:border-r-[0.5px] border-b-[0.5px] lg:border-b-0 border-border">
