@@ -6,26 +6,26 @@ const BENEFITS = [
   {
     src: "/assets/benefit-1.riv",
     stateMachine: "main",
-    title: "Data gathered, verified, ready.",
-    desc: "Bureaus, registries, documents, open banking, adverse media. Automatically gathered, verified, and cross-checked so you don’t have to.",
+    title: "Orders straight to WhatsApp.",
+    desc: "Shoppers check out on your store and the order arrives in your WhatsApp with the items, total and customer details, ready to confirm. Every order is also saved in your dashboard.",
   },
   {
     src: "/assets/benefit-2.riv",
     stateMachine: "State Machine 1",
-    title: "Adapt on the fly.",
-    desc: "Launch a new product, enter a new market, update a policy or add another data source without waiting on engineering.",
+    title: "Your catalog, organized.",
+    desc: "Add products with photos, variants, prices and stock, group them into categories, and import or export your catalog as CSV.",
   },
   {
     src: "/assets/benefit-3.riv",
     stateMachine: "State Machine 1",
-    title: "See why, not just what.",
-    desc: "Every data point, rule, and decision traces back to its source. Your team sees the full chain as they work, not after the fact.",
+    title: "Discounts and delivery your way.",
+    desc: "Create coupon codes, automatic order value discounts and free delivery offers, and set delivery options with their own fees.",
   },
   {
     src: "/assets/benefit-4.riv",
     stateMachine: "State Machine 1",
-    title: "Every decision, defensible.",
-    desc: "Full audit trail across data, rules, and agents. Ready for your regulator, your board, or anyone who asks.",
+    title: "Your store, your domain.",
+    desc: "Every store gets its own address at yourstore.ordexe.app. Customize the banner, sections and menu on any plan, and connect a domain you own on Pro.",
   },
 ];
 
@@ -41,11 +41,11 @@ export function Benefits() {
             Benefits
           </span>
           <h2 className="mt-4 max-w-[700px] text-[32px] sm:text-[42px] font-normal leading-[1.12] tracking-[-0.028em] text-foreground">
-            Built to enable credit and risk teams to do their best work.
+            Everything you need to sell online.
           </h2>
           <p className="mt-3 max-w-[560px] text-[16px] leading-[1.55] text-ink-secondary">
-            Rekord handles the operational work so your credit &amp; risk teams
-            don’t have to
+            Ordexe handles the store, catalog, and checkout so you can focus on
+            your customers and orders.
           </p>
         </div>
 

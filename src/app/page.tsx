@@ -1,6 +1,7 @@
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { Metrics } from "@/components/Metrics";
+import { WhatWeDo } from "@/components/WhatWeDo";
 import { Benefits } from "@/components/Benefits";
 import { UseCases } from "@/components/UseCases";
 import { Product } from "@/components/Product";
@@ -17,6 +18,8 @@ export default function Home() {
         <Hero />
         <SectionGap />
         <Metrics />
+        <SectionGap />
+        <WhatWeDo />
         <SectionGap />
         <Benefits />
         <SectionGap />

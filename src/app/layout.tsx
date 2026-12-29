@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { Inter, Azeret_Mono } from "next/font/google";
-import { SmoothScroll } from "@/components/SmoothScroll";
+import SmoothScroll from "@/components/SmoothScroll";
 import "./globals.css";
 
 const inter = Inter({
@@ -36,8 +36,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${inter.variable} ${wagram.variable} ${azeretMono.variable} antialiased`}
     >
       <body className="min-h-screen bg-background text-foreground font-sans overflow-x-clip selection:bg-accent selection:text-foreground">
-        <SmoothScroll />
-        {children}
+        <SmoothScroll>{children}</SmoothScroll>
       </body>
     </html>
   );

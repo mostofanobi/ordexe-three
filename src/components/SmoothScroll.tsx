@@ -1,37 +1,41 @@
 "use client";
+import { useEffect, useRef, type PropsWithChildren } from "react";
+import { ReactLenis, type LenisRef } from "lenis/react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-import { useEffect } from "react";
-import Lenis from "lenis";
-import "lenis/dist/lenis.css";
-import { gsap, ScrollTrigger } from "@/lib/gsap";
+gsap.registerPlugin(ScrollTrigger);
 
-export function SmoothScroll() {
+const SmoothScroll = ({ children }: PropsWithChildren) => {
+  const lenisRef = useRef<LenisRef>(null);
+
   useEffect(() => {
-    const reduced = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-    if (reduced) return;
-
-    const lenis = new Lenis({
-      autoRaf: false,
-      lerp: 0.1,
-      anchors: true,
-    });
-
-    lenis.on("scroll", ScrollTrigger.update);
-
-    const onTick = (time: number) => {
-      lenis.raf(time * 1000);
+    const update = (time: number) => {
+      lenisRef.current?.lenis?.raf(time * 1000);
     };
 
-    gsap.ticker.add(onTick);
+    gsap.ticker.add(update);
     gsap.ticker.lagSmoothing(0);
 
     return () => {
-      gsap.ticker.remove(onTick);
-      lenis.destroy();
+      gsap.ticker.remove(update);
     };
   }, []);
 
-  return null;
-}
+  return (
+    <ReactLenis
+      root
+      ref={lenisRef}
+      autoRaf={false}
+      options={{
+        lerp: 0.08,
+        wheelMultiplier: 0.8,
+        smoothWheel: true,
+      }}
+    >
+      {children}
+    </ReactLenis>
+  );
+};
+
+export default SmoothScroll;
