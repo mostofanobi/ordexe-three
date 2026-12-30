@@ -4,7 +4,7 @@ import { useState } from "react";
 import { ArrowRight, Menu, X } from "lucide-react";
 
 const NAV_ITEMS = [
-  { label: "Features", href: "#product" },
+  { label: "Features", href: "#benefits" },
   { label: "Pricing", href: "#pricing" },
   { label: "Contact", href: "https://ordexe.app/contact" },
 ];
@@ -15,8 +15,8 @@ export function Header() {
   return (
     <div className="sticky top-0 z-50">
       {/* Framed 1280px Header */}
-      <header className="page-stripes border-b-[0.5px] border-border backdrop-blur-md sm:px-6 md:px-10 lg:px-16">
-        <div className="mx-auto max-w-7xl border-x-[0.5px] border-border bg-background flex h-[68px] items-center justify-between px-5 sm:px-8">
+      <header className="page-stripes border-b-[0.5px] border-border sm:px-6 md:px-10 lg:px-16">
+        <div className="mx-auto max-w-7xl border-x-[0.5px] border-border bg-background flex h-[68px] items-center justify-between px-6 sm:px-10">
           <a
             href="#top"
             className="inline-flex items-center shrink-0 font-display text-[24px] leading-none tracking-[-0.02em] text-foreground"
@@ -67,7 +67,7 @@ export function Header() {
         </div>
 
         {mobileOpen && (
-          <div className="md:hidden border-t-[0.5px] border-border bg-background px-5 py-4 space-y-1 shadow-lg">
+          <div className="md:hidden border-t-[0.5px] border-border bg-background px-6 py-4 space-y-1 shadow-lg">
             {[
               ...NAV_ITEMS,
               { label: "Sign in", href: "https://ordexe.app/signin" },

@@ -3,7 +3,6 @@ import { Hero } from "@/components/Hero";
 import { Metrics } from "@/components/Metrics";
 import { WhatWeDo } from "@/components/WhatWeDo";
 import { Benefits } from "@/components/Benefits";
-import { Product } from "@/components/Product";
 import { Faq } from "@/components/Faq";
 import { Pricing } from "@/components/Pricing";
 import { Cta, Footer } from "@/components/Footer";
@@ -18,11 +17,9 @@ export default function Home() {
         <SectionGap />
         <Metrics />
         <SectionGap />
-        <WhatWeDo />
-        <SectionGap />
         <Benefits />
         <SectionGap />
-        <Product />
+        <WhatWeDo />
         <SectionGap />
         <Pricing />
         <SectionGap />

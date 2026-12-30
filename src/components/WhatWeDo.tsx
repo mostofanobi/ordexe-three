@@ -5,7 +5,7 @@ import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ScrollToPlugin } from "gsap/ScrollToPlugin";
-import { LiniqoFigure } from "./LiniqoFigure";
+import { IsoScene, type IsoKind } from "./IsoScene";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger, ScrollToPlugin);
 
@@ -17,7 +17,7 @@ interface PanelItem {
   label: string;
   headline: string;
   desc: string;
-  liniqoId: string;
+  iso: IsoKind;
 }
 
 const PANELS: PanelItem[] = [
@@ -27,7 +27,7 @@ const PANELS: PanelItem[] = [
     label: "Create your store",
     headline: "Set up your storefront in minutes.",
     desc: "Pick a name, upload a logo, choose your brand color, and get a shareable link at yourstore.ordexe.app.",
-    liniqoId: "onboarding-checklist",
+    iso: "store",
   },
   {
     id: "wd-products",
@@ -35,7 +35,7 @@ const PANELS: PanelItem[] = [
     label: "Add products",
     headline: "Build your catalog and go live instantly.",
     desc: "Add your products with photos, pricing, variants, and categories. Your catalog updates in real time on your store link.",
-    liniqoId: "product-gallery-tiles",
+    iso: "products",
   },
   {
     id: "wd-whatsapp",
@@ -43,7 +43,7 @@ const PANELS: PanelItem[] = [
     label: "Get orders on WhatsApp",
     headline: "Every order lands straight in your inbox.",
     desc: "Customers browse your store, add to cart, and place orders. The complete order arrives neatly formatted in your WhatsApp.",
-    liniqoId: "app-store-phones",
+    iso: "whatsapp",
   },
   {
     id: "wd-customers",
@@ -51,7 +51,7 @@ const PANELS: PanelItem[] = [
     label: "Manage your customers",
     headline: "Turn shoppers into repeat buyers.",
     desc: "Every customer who orders is saved with their order count and total spent. Message them on WhatsApp in one tap.",
-    liniqoId: "analytics-bars",
+    iso: "customers",
   },
 ];
 
@@ -108,16 +108,6 @@ export function WhatWeDo() {
           },
         );
       });
-
-      // Keep ScrollTrigger measurements accurate if embed heights change
-      const ro = new ResizeObserver(() => {
-        ScrollTrigger.refresh();
-      });
-      if (grid.current) ro.observe(grid.current);
-
-      return () => {
-        ro.disconnect();
-      };
     },
     { scope: root },
   );
@@ -142,11 +132,7 @@ export function WhatWeDo() {
     : null;
 
   return (
-    <section
-      ref={root}
-      id="how-it-works"
-      className="sm:px-6 md:px-10 lg:px-16"
-    >
+    <section ref={root} id="how-it-works" className="sm:px-6 md:px-10 lg:px-16">
       {/* Intro header band */}
       <div className="mx-auto max-w-7xl border-x-[0.5px] border-border border-b-[0.5px] bg-background px-6 sm:px-10 py-20 sm:py-28">
         <span className="inline-flex items-center gap-2 text-[12.5px] font-medium text-ink-secondary">
@@ -154,7 +140,7 @@ export function WhatWeDo() {
           How It Works
         </span>
         <h2 className="mt-5 max-w-[680px] text-[36px] sm:text-[48px] lg:text-[52px] font-normal leading-[1.08] tracking-[-0.03em] text-foreground">
-          How Ordexe works
+          Get started in 4 simple steps
         </h2>
       </div>
 
@@ -233,14 +219,10 @@ export function WhatWeDo() {
                   </p>
                 </div>
 
-                {/* Full-width official Liniqo Live interactive illustration */}
-                <div className="w-full h-[320px] sm:h-[400px] lg:h-[460px] border-t-[0.5px] border-border illustration-grid overflow-hidden flex items-center justify-center">
-                  <div className="w-full max-w-[580px] scale-[1.08] -translate-y-[3%] origin-center">
-                    <LiniqoFigure
-                      id={panel.liniqoId}
-                      label={panel.label}
-                      className="w-full"
-                    />
+                {/* Full-width hairline isometric illustration */}
+                <div className="w-full h-[320px] sm:h-[400px] lg:h-[440px] border-t-[0.5px] border-border illustration-grid overflow-hidden flex items-center justify-center">
+                  <div className="h-full w-full px-1 sm:px-3">
+                    <IsoScene kind={panel.iso} label={panel.label} />
                   </div>
                 </div>
               </article>

@@ -58,7 +58,7 @@ export function Footer() {
               <ul className="mt-3.5 space-y-2.5 text-white/80">
                 <li>
                   <a
-                    href="#product"
+                    href="#benefits"
                     className="hover:text-white transition-colors"
                   >
                     Features

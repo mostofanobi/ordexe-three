@@ -13,18 +13,6 @@
   --accent: #1877f2;
   --accent-hover: #166fe5;
   --accent-soft: #dce9fd;
-  --color-grid-major: rgba(204, 212, 224, 0.55);
-  --color-grid-minor: rgba(221, 227, 236, 0.42);
-  --hl-ink: var(--ink);
-  --hl-graphite: var(--ink-secondary);
-  --hl-mute: var(--ink-muted);
-  --hl-grid: var(--border);
-  --hl-surface-0: var(--surface);
-  --hl-surface-1: var(--bg);
-  --hl-surface-2: var(--surface-subtle);
-  --hl-surface-3: var(--border);
-  --hl-accent: var(--accent);
-  --hl-accent-tint: var(--accent-soft);
 }
 
 @theme inline {
@@ -100,26 +88,5 @@ body {
 
   .page-stripes {
     background-color: var(--bg);
-  }
-}
-
-@keyframes hero-tab-progress {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
-}
-
-.hero-tab-progress {
-  transform-origin: left center;
-  animation: hero-tab-progress linear forwards;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-tab-progress {
-    animation: none;
-    transform: scaleX(1);
   }
 }

@@ -14,10 +14,15 @@ const SmoothScroll = ({ children }: PropsWithChildren) => {
       lenisRef.current?.lenis?.raf(time * 1000);
     };
 
+    const lenis = lenisRef.current?.lenis;
+    if (lenis) {
+      lenis.on("scroll", ScrollTrigger.update);
+    }
+
     gsap.ticker.add(update);
-    gsap.ticker.lagSmoothing(0);
 
     return () => {
+      lenis?.off("scroll", ScrollTrigger.update);
       gsap.ticker.remove(update);
     };
   }, []);
@@ -28,9 +33,10 @@ const SmoothScroll = ({ children }: PropsWithChildren) => {
       ref={lenisRef}
       autoRaf={false}
       options={{
-        lerp: 0.08,
-        wheelMultiplier: 0.8,
+        lerp: 0.12,
+        wheelMultiplier: 1,
         smoothWheel: true,
+        anchors: true,
       }}
     >
       {children}
