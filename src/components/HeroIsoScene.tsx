@@ -37,9 +37,9 @@ const BASE_ZS = [296, 222, 148, 74, 0];
 
 const HERO_SWATCHES = [
   { f: BLUE_TOP, s: BLUE, text: BLUE_TEXT },
-  { f: "#e0e7ff", s: "#6366f1", text: "#4338ca" },
-  { f: "#d1fae5", s: "#10b981", text: "#047857" },
-  { f: "#ffe4e6", s: "#f43f5e", text: "#be123c" },
+  { f: "var(--sw-indigo-f)", s: "var(--sw-indigo-s)", text: "var(--sw-indigo-text)" },
+  { f: "var(--sw-emerald-f)", s: "var(--sw-emerald-s)", text: "var(--sw-emerald-text)" },
+  { f: "var(--sw-rose-f)", s: "var(--sw-rose-s)", text: "var(--sw-rose-text)" },
 ];
 
 export function HeroIsoScene({
@@ -55,6 +55,8 @@ export function HeroIsoScene({
   const mounted = useRef(false);
 
   // Subtle live internal cycling states for active layers
+  const [commTick, setCommTick] = useState(0);
+  const [waTick, setWaTick] = useState(0);
   const [setupTick, setSetupTick] = useState(0);
   const [swatchTick, setSwatchTick] = useState(0);
   const [tileTick, setTileTick] = useState(0);
@@ -71,6 +73,16 @@ export function HeroIsoScene({
       const id = window.setInterval(() => setTileTick((v) => (v + 1) % 6), 650);
       return () => window.clearInterval(id);
     }
+    if (activeIdx === 1) {
+      setCommTick(0);
+      const id = window.setInterval(() => setCommTick((v) => (v + 1) % 3), 750);
+      return () => window.clearInterval(id);
+    }
+    if (activeIdx === 2) {
+      setWaTick(0);
+      const id = window.setInterval(() => setWaTick((v) => (v + 1) % 3), 800);
+      return () => window.clearInterval(id);
+    }
     if (activeIdx === 3) {
       setSetupTick(0);
       const id = window.setInterval(() => setSetupTick((v) => (v + 1) % 3), 850);
@@ -85,10 +97,9 @@ export function HeroIsoScene({
     }
   }, [activeIdx]);
 
-  // Smooth mount reveal (top-to-bottom) + flowing dashed pulses on active wires
+  // Smooth mount reveal (top-to-bottom)
   useGSAP(
     () => {
-      const svg = svgRef.current!;
       const mm = gsap.matchMedia();
 
       mm.add("(prefers-reduced-motion: no-preference)", () => {
@@ -101,7 +112,18 @@ export function HeroIsoScene({
             ease: "power2.out",
           });
         }
+      });
+    },
+    { scope: wrapRef },
+  );
 
+  // Bind dashed wire pulse whenever the active layer exposes [data-flow]
+  useGSAP(
+    () => {
+      const svg = svgRef.current!;
+      const mm = gsap.matchMedia();
+
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
         const flows = svg.querySelectorAll("[data-flow]");
         if (flows.length) {
           gsap.to(flows, {
@@ -113,7 +135,7 @@ export function HeroIsoScene({
         }
       });
     },
-    { scope: wrapRef },
+    { dependencies: [activeIdx], scope: wrapRef },
   );
 
   // Smooth exploded stack parting whenever activeIdx changes
@@ -407,26 +429,26 @@ export function HeroIsoScene({
           <Pin x={X0 + W - 12} y={Y0 + D - 12} z={BASE_ZS[2] + H} color={is(2) ? BLUE : LINE} cx={CX} cy={CY} />
 
           <g transform={topMatrix(X0, Y0, BASE_ZS[2] + H, CX, CY)}>
-            {/* Chat bubble emblem */}
+            {/* Chat bubble emblem pulses on step 0 */}
             <path
               d="M32 76 c-8 0 -11 -10 -4.5 -16 c1.5 -11 18 -14 25 -4.5 c11 -1.5 18 8 13.5 16 c-1.5 3 -4.5 4.5 -8.5 4.5 z"
-              fill={FACE_TOP}
-              stroke={is(2) ? BLUE : LINE}
-              strokeWidth={1.1}
+              fill={is(2) && waTick === 0 ? BLUE_INNER : FACE_TOP}
+              stroke={is(2) ? (waTick === 0 ? BLUE_TEXT : BLUE) : LINE}
+              strokeWidth={is(2) && waTick === 0 ? 1.35 : 1.1}
               strokeLinejoin="round"
-              style={{ transition: "stroke 200ms ease" }}
+              style={{ transition: "fill 220ms ease, stroke 220ms ease, stroke-width 220ms ease" }}
             />
             <path
               d="M44 66 l4 4 l9 -9"
               fill="none"
               stroke={is(2) ? BLUE_TEXT : LINE}
-              strokeWidth={1.65}
+              strokeWidth={is(2) && waTick === 0 ? 1.9 : 1.65}
               strokeLinecap="round"
               strokeLinejoin="round"
-              style={{ transition: "stroke 200ms ease" }}
+              style={{ transition: "stroke 220ms ease, stroke-width 220ms ease" }}
             />
 
-            {/* Order message card */}
+            {/* Order message card cycles incoming orders & highlights lines */}
             <rect
               x={84}
               y={26}
@@ -434,23 +456,43 @@ export function HeroIsoScene({
               height={76}
               rx={8}
               fill={FACE_TOP}
-              stroke={is(2) ? BLUE : LINE_SOFT}
-              strokeWidth={is(2) ? 1.1 : 0.9}
-              style={{ transition: "stroke 200ms ease" }}
+              stroke={is(2) ? (waTick === 1 ? BLUE_TEXT : BLUE) : LINE_SOFT}
+              strokeWidth={is(2) ? (waTick === 1 ? 1.25 : 1.05) : 0.9}
+              style={{ transition: "stroke 220ms ease, stroke-width 220ms ease" }}
             />
             <text x={96} y={46} fontSize={8.2} fontWeight={700} fill={is(2) ? BLUE_TEXT : LABEL_MUTED} fontFamily="var(--font-mono), monospace">
-              ORDER #1042
+              ORDER #{1042 + (is(2) ? waTick : 0)}
             </text>
-            <line x1={96} y1={59} x2={174} y2={59} stroke={is(2) ? BLUE_INNER : FACE_SIDE} strokeWidth={3} strokeLinecap="round" />
-            <line x1={96} y1={72} x2={150} y2={72} stroke={is(2) ? BLUE_INNER : FACE_SIDE} strokeWidth={3} strokeLinecap="round" />
+            <line
+              x1={96}
+              y1={59}
+              x2={174}
+              y2={59}
+              stroke={is(2) ? (waTick >= 1 ? BLUE : BLUE_INNER) : FACE_SIDE}
+              strokeWidth={3}
+              strokeLinecap="round"
+              style={{ transition: "stroke 220ms ease" }}
+            />
+            <line
+              x1={96}
+              y1={72}
+              x2={150}
+              y2={72}
+              stroke={is(2) ? (waTick >= 2 ? BLUE : BLUE_INNER) : FACE_SIDE}
+              strokeWidth={3}
+              strokeLinecap="round"
+              style={{ transition: "stroke 220ms ease" }}
+            />
             <rect
               x={96}
               y={82}
-              width={48}
+              width={is(2) && waTick === 2 ? 64 : 48}
               height={12}
               rx={6}
               fill={is(2) ? BLUE : FACE_SIDE}
-              style={{ transition: "fill 200ms ease" }}
+              stroke={is(2) && waTick === 2 ? BLUE_TEXT : "none"}
+              strokeWidth={1.1}
+              style={{ transition: "width 240ms ease, fill 220ms ease" }}
             />
           </g>
           <Callout
@@ -506,22 +548,50 @@ export function HeroIsoScene({
 
           <g transform={topMatrix(X0, Y0, BASE_ZS[1] + H, CX, CY)}>
             {/* Left sale card */}
-            <rect x={22} y={36} width={52} height={56} rx={7} fill={FACE_TOP} stroke={is(1) ? BLUE : LINE_SOFT} strokeWidth={0.95} />
+            <rect
+              x={22}
+              y={36}
+              width={52}
+              height={56}
+              rx={7}
+              fill={is(1) && commTick === 0 ? BLUE_INNER : FACE_TOP}
+              stroke={is(1) ? (commTick === 0 ? BLUE_TEXT : BLUE) : LINE_SOFT}
+              strokeWidth={is(1) && commTick === 0 ? 1.25 : 0.95}
+              style={{ transition: "fill 220ms ease, stroke 220ms ease" }}
+            />
             <text x={48} y={64} textAnchor="middle" fontSize={8.5} fontWeight={700} fill={is(1) ? BLUE_TEXT : LABEL_MUTED} fontFamily="var(--font-mono), monospace">
               ৳1,450
             </text>
-            <text x={48} y={79} textAnchor="middle" fontSize={6} letterSpacing="0.06em" fill={LABEL_MUTED} fontFamily="var(--font-mono), monospace">
+            <text x={48} y={79} textAnchor="middle" fontSize={6} letterSpacing="0.06em" fill={is(1) && commTick === 0 ? BLUE_TEXT : LABEL_MUTED} fontFamily="var(--font-mono), monospace">
               SALE
             </text>
 
             {/* Center 0% badge */}
-            <circle cx={105} cy={64} r={22} fill={is(1) ? BLUE : FACE_SIDE} stroke={is(1) ? BLUE_TEXT : LINE} strokeWidth={1.1} style={{ transition: "fill 200ms ease, stroke 200ms ease" }} />
+            <circle
+              cx={105}
+              cy={64}
+              r={is(1) && commTick === 1 ? 24 : 22}
+              fill={is(1) ? BLUE : FACE_SIDE}
+              stroke={is(1) ? (commTick === 1 ? "#ffffff" : BLUE_TEXT) : LINE}
+              strokeWidth={is(1) && commTick === 1 ? 1.8 : 1.1}
+              style={{ transition: "r 220ms ease, fill 220ms ease, stroke 220ms ease" }}
+            />
             <text x={105} y={68} textAnchor="middle" fontSize={12} fontWeight={700} fill={is(1) ? "#ffffff" : LABEL_MUTED} fontFamily="var(--font-mono), monospace">
               0%
             </text>
 
             {/* Right payout card */}
-            <rect x={136} y={36} width={52} height={56} rx={7} fill={FACE_TOP} stroke={is(1) ? BLUE : LINE_SOFT} strokeWidth={0.95} />
+            <rect
+              x={136}
+              y={36}
+              width={52}
+              height={56}
+              rx={7}
+              fill={is(1) && commTick === 2 ? BLUE_INNER : FACE_TOP}
+              stroke={is(1) ? (commTick === 2 ? BLUE_TEXT : BLUE) : LINE_SOFT}
+              strokeWidth={is(1) && commTick === 2 ? 1.25 : 0.95}
+              style={{ transition: "fill 220ms ease, stroke 220ms ease" }}
+            />
             <text x={162} y={64} textAnchor="middle" fontSize={8.5} fontWeight={700} fill={is(1) ? BLUE_TEXT : LABEL_MUTED} fontFamily="var(--font-mono), monospace">
               ৳1,450
             </text>

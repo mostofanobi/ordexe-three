@@ -1,6 +1,8 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
+  color-scheme: light;
   --bg: #f8fafd;
   --surface: #ffffff;
   --surface-subtle: #f0f4fa;
@@ -13,6 +15,112 @@
   --accent: #1877f2;
   --accent-hover: #166fe5;
   --accent-soft: #dce9fd;
+  --stripe: rgba(148, 163, 184, 0.13);
+
+  /* Isometric diagram tokens (Light) */
+  --iso-line: #8b97aa;
+  --iso-line-soft: #c4cdd9;
+  --iso-face-top: #ffffff;
+  --iso-face-side: #e8edf4;
+  --iso-face-side-dark: #dde4ee;
+  --iso-blue: #3b82f6;
+  --iso-blue-text: #1d4ed8;
+  --iso-blue-top: #e0efff;
+  --iso-blue-top-hover: #d6eaff;
+  --iso-blue-inner: #c8e1ff;
+  --iso-blue-inner-hover: #b9dbff;
+  --iso-blue-side: #93c5fd;
+  --iso-blue-side-dark: #74b1fa;
+  --iso-card-soft: #f5f9ff;
+  --iso-label: #64748b;
+
+  /* Swatch tokens (Light) */
+  --sw-indigo-f: #e0e7ff;
+  --sw-indigo-inner: #c7d2fe;
+  --sw-indigo-side: #a5b4fc;
+  --sw-indigo-s: #6366f1;
+  --sw-indigo-text: #4338ca;
+  --sw-emerald-f: #d1fae5;
+  --sw-emerald-inner: #a7f3d0;
+  --sw-emerald-side: #6ee7b7;
+  --sw-emerald-s: #10b981;
+  --sw-emerald-text: #047857;
+  --sw-cyan-f: #cffafe;
+  --sw-cyan-inner: #a5f3fc;
+  --sw-cyan-side: #67e8f9;
+  --sw-cyan-s: #06b6d4;
+  --sw-cyan-text: #0e7490;
+  --sw-rose-f: #ffe4e6;
+  --sw-rose-inner: #fecdd3;
+  --sw-rose-side: #fda4af;
+  --sw-rose-s: #f43f5e;
+  --sw-rose-text: #be123c;
+  --sw-zinc-f: #e4e4e7;
+  --sw-zinc-inner: #d4d4d8;
+  --sw-zinc-side: #a1a1aa;
+  --sw-zinc-s: #3f3f46;
+  --sw-zinc-text: #18181b;
+}
+
+.dark {
+  color-scheme: dark;
+  --bg: #141922;
+  --surface: #1b2230;
+  --surface-subtle: #171e2b;
+  --ink: #f4f7fb;
+  --ink-secondary: #a8b3c4;
+  --ink-muted: #7e8b9f;
+  --ink-soft: #5d6b80;
+  --border: #2b3547;
+  --border-strong: #39465c;
+  --accent: #3b82f6;
+  --accent-hover: #60a5fa;
+  --accent-soft: rgba(59, 130, 246, 0.2);
+  --stripe: rgba(180, 196, 220, 0.085);
+
+  /* Isometric diagram tokens (Dark) */
+  --iso-line: #60728f;
+  --iso-line-soft: #39465e;
+  --iso-face-top: #212a3b;
+  --iso-face-side: #182030;
+  --iso-face-side-dark: #131926;
+  --iso-blue: #3b82f6;
+  --iso-blue-text: #93c5fd;
+  --iso-blue-top: #1e3a6b;
+  --iso-blue-top-hover: #254680;
+  --iso-blue-inner: #284b85;
+  --iso-blue-inner-hover: #305a9e;
+  --iso-blue-side: #2563eb;
+  --iso-blue-side-dark: #1d4ed8;
+  --iso-card-soft: #182e52;
+  --iso-label: #a0b2cc;
+
+  /* Swatch tokens (Dark) */
+  --sw-indigo-f: #272963;
+  --sw-indigo-inner: #343782;
+  --sw-indigo-side: #4f46e5;
+  --sw-indigo-s: #818cf8;
+  --sw-indigo-text: #c7d2fe;
+  --sw-emerald-f: #124034;
+  --sw-emerald-inner: #185746;
+  --sw-emerald-side: #059669;
+  --sw-emerald-s: #34d399;
+  --sw-emerald-text: #a7f3d0;
+  --sw-cyan-f: #124254;
+  --sw-cyan-inner: #185870;
+  --sw-cyan-side: #0891b2;
+  --sw-cyan-s: #22d3ee;
+  --sw-cyan-text: #a5f3fc;
+  --sw-rose-f: #4f1c30;
+  --sw-rose-inner: #69253f;
+  --sw-rose-side: #e11d48;
+  --sw-rose-s: #fb7185;
+  --sw-rose-text: #fecdd3;
+  --sw-zinc-f: #2b3242;
+  --sw-zinc-inner: #384154;
+  --sw-zinc-side: #4f5a70;
+  --sw-zinc-s: #94a3b8;
+  --sw-zinc-text: #e2e8f0;
 }
 
 @theme inline {
@@ -53,11 +161,11 @@ body {
 
 @layer components {
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-full bg-accent font-medium text-white cursor-pointer transition-all duration-200 shadow-[0_1px_2px_rgba(24,119,242,0.28),0_4px_12px_-2px_rgba(24,119,242,0.32),inset_0_1px_0_rgba(255,255,255,0.22)] hover:-translate-y-[1px] hover:bg-accent-hover hover:shadow-[0_2px_4px_rgba(24,119,242,0.32),0_8px_18px_-4px_rgba(24,119,242,0.38),inset_0_1px_0_rgba(255,255,255,0.26)] active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 focus-visible:ring-offset-2;
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-accent font-medium text-white cursor-pointer transition-all duration-200 shadow-[0_1px_2px_rgba(24,119,242,0.28),0_4px_12px_-2px_rgba(24,119,242,0.32),inset_0_1px_0_rgba(255,255,255,0.22)] hover:-translate-y-[1px] hover:bg-accent-hover hover:shadow-[0_2px_4px_rgba(24,119,242,0.32),0_8px_18px_-4px_rgba(24,119,242,0.38),inset_0_1px_0_rgba(255,255,255,0.26)] active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background;
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 rounded-full border-[0.5px] border-border-strong bg-surface font-medium text-foreground cursor-pointer transition-all duration-200 shadow-[0_1px_2px_rgba(16,24,40,0.05)] hover:-translate-y-[1px] hover:border-ink-soft hover:bg-surface-subtle hover:shadow-[0_4px_10px_-4px_rgba(16,24,40,0.12)] active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/30 focus-visible:ring-offset-2;
+    @apply inline-flex items-center justify-center gap-2 rounded-full border-[0.5px] border-border-strong bg-surface font-medium text-foreground cursor-pointer transition-all duration-200 shadow-[0_1px_2px_rgba(16,24,40,0.05)] hover:-translate-y-[1px] hover:border-ink-soft hover:bg-surface-subtle hover:shadow-[0_4px_10px_-4px_rgba(16,24,40,0.12)] active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/30 focus-visible:ring-offset-2 focus-visible:ring-offset-background;
   }
 
   .illustration-grid {
@@ -74,8 +182,8 @@ body {
     pointer-events: none;
     background-image: repeating-linear-gradient(
       -30deg,
-      rgba(148, 163, 184, 0.13) 0px,
-      rgba(148, 163, 184, 0.13) 1px,
+      var(--stripe) 0px,
+      var(--stripe) 1px,
       transparent 1px,
       transparent 5px
     );

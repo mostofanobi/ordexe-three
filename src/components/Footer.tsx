@@ -38,7 +38,7 @@ export function Footer() {
   return (
     <footer
       id="footer"
-      className="relative z-0 md:sticky md:bottom-0 w-full bg-accent text-white sm:px-6 md:px-10 lg:px-16"
+      className="relative z-0 md:sticky md:bottom-0 w-full bg-accent dark:bg-[#163464] text-white sm:px-6 md:px-10 lg:px-16"
     >
       <div className="mx-auto max-w-7xl border-x-[0.5px] border-white/20 px-6 sm:px-10 py-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">

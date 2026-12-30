@@ -8,6 +8,7 @@ import {
   BLUE_SIDE_DARK,
   BLUE_TEXT,
   BLUE_TOP,
+  BLUE_TOP_HOVER,
   Callout,
   FACE_SIDE,
   FACE_SIDE_DARK,
@@ -154,7 +155,7 @@ function BenefitWhatsAppOrders() {
             d={120}
             h={13}
             r={14}
-            top={hovered === "whatsapp" ? "#d6eaff" : BLUE_TOP}
+            top={hovered === "whatsapp" ? BLUE_TOP_HOVER : BLUE_TOP}
             side={BLUE_SIDE_DARK}
             stroke={hovered === "whatsapp" ? BLUE_TEXT : BLUE}
             dashed
@@ -309,7 +310,7 @@ function BenefitCatalogCsv() {
             d={92}
             h={11}
             r={11}
-            top={csvHover ? "#d6eaff" : BLUE_TOP}
+            top={csvHover ? BLUE_TOP_HOVER : BLUE_TOP}
             side={BLUE_SIDE}
             stroke={csvHover ? BLUE_TEXT : BLUE}
             dashed
@@ -614,7 +615,7 @@ function BenefitStoreDomain() {
             d={74}
             h={11}
             r={12}
-            top={hovered === "domain" ? "#d6eaff" : BLUE_TOP}
+            top={hovered === "domain" ? BLUE_TOP_HOVER : BLUE_TOP}
             side={BLUE_SIDE}
             stroke={hovered === "domain" ? BLUE_TEXT : BLUE}
             dashed

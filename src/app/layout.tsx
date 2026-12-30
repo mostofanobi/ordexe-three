@@ -29,13 +29,19 @@ export const metadata: Metadata = {
     "Launch a mobile-friendly online store in minutes, manage your catalog, and receive customer orders directly in your WhatsApp inbox, with no commissions or transaction fees.",
 };
 
+const THEME_SCRIPT = `(function(){try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.classList.add('dark');}}catch(e){}})();`;
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${inter.variable} ${wagram.variable} ${azeretMono.variable} antialiased`}
     >
-      <body className="min-h-screen bg-background text-foreground font-sans overflow-x-clip selection:bg-accent selection:text-foreground">
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
+      <body className="min-h-screen bg-background text-foreground font-sans overflow-x-clip selection:bg-accent selection:text-white">
         <SmoothScroll>{children}</SmoothScroll>
       </body>
     </html>

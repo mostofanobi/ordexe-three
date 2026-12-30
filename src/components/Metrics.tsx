@@ -3,21 +3,27 @@
 import { useRef } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
 
-const METRICS = [
+const METRICS: Array<{
+  prefix?: string;
+  target: string;
+  suffix: string;
+  label: string;
+}> = [
   {
-    target: "74",
-    suffix: "%",
-    label: "Reduction in time to decision",
+    target: "120",
+    suffix: "+",
+    label: "Stores created",
   },
   {
-    target: "2.9",
-    suffix: "X",
-    label: "Cases per team member",
+    target: "1,800",
+    suffix: "+",
+    label: "Orders sent on WhatsApp",
   },
   {
-    target: "83",
-    suffix: "%",
-    label: "Reduction in manual work",
+    prefix: "৳",
+    target: "1.2",
+    suffix: "M+",
+    label: "Total sales processed",
   },
 ];
 
@@ -71,18 +77,23 @@ export function Metrics() {
           {METRICS.map((m) => (
             <div key={m.label} className="px-6 py-12 sm:py-16 text-center">
               <p
-                aria-label={`${m.target}${m.suffix}`}
+                aria-label={`${m.prefix ?? ""}${m.target}${m.suffix}`}
                 className="font-display tabular-nums inline-flex items-center justify-center text-[48px] sm:text-[56px] font-normal leading-[1.1] tracking-[-0.028em] text-foreground"
               >
                 <span aria-hidden="true" className="inline-flex items-center">
+                  {m.prefix && (
+                    <span className="inline-block leading-[1.1]">
+                      {m.prefix}
+                    </span>
+                  )}
                   {m.target.split("").map((char, charIdx) => {
-                    if (char === ".") {
+                    if (char === "." || char === ",") {
                       return (
                         <span
                           key={charIdx}
                           className="inline-block leading-[1.1]"
                         >
-                          .
+                          {char}
                         </span>
                       );
                     }

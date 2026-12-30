@@ -9,19 +9,22 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 export type IsoKind = "store" | "products" | "whatsapp" | "customers";
 
-/* Medusa / Liniqo technical hairline isometric palette */
-export const LINE = "#8b97aa";
-export const LINE_SOFT = "#c4cdd9";
-export const FACE_TOP = "#ffffff";
-export const FACE_SIDE = "#e8edf4";
-export const FACE_SIDE_DARK = "#dde4ee";
-export const BLUE = "#3b82f6";
-export const BLUE_TEXT = "#1d4ed8";
-export const BLUE_TOP = "#e0efff";
-export const BLUE_INNER = "#c8e1ff";
-export const BLUE_SIDE = "#93c5fd";
-export const BLUE_SIDE_DARK = "#74b1fa";
-export const LABEL_MUTED = "#64748b";
+/* Medusa / Liniqo technical hairline isometric palette (CSS vars for light & dark mode) */
+export const LINE = "var(--iso-line)";
+export const LINE_SOFT = "var(--iso-line-soft)";
+export const FACE_TOP = "var(--iso-face-top)";
+export const FACE_SIDE = "var(--iso-face-side)";
+export const FACE_SIDE_DARK = "var(--iso-face-side-dark)";
+export const BLUE = "var(--iso-blue)";
+export const BLUE_TEXT = "var(--iso-blue-text)";
+export const BLUE_TOP = "var(--iso-blue-top)";
+export const BLUE_TOP_HOVER = "var(--iso-blue-top-hover)";
+export const BLUE_INNER = "var(--iso-blue-inner)";
+export const BLUE_INNER_HOVER = "var(--iso-blue-inner-hover)";
+export const BLUE_SIDE = "var(--iso-blue-side)";
+export const BLUE_SIDE_DARK = "var(--iso-blue-side-dark)";
+export const CARD_SOFT = "var(--iso-card-soft)";
+export const LABEL_MUTED = "var(--iso-label)";
 
 const C = 0.866;
 const S = 0.5;
@@ -318,31 +321,22 @@ export function IsoWire({
         stroke={active ? BLUE : color}
         strokeWidth={active ? 1.5 : 1.15}
         strokeOpacity={active ? 0.85 : 0.7}
+        strokeDasharray={active ? "14 6" : undefined}
         strokeLinecap="round"
         strokeLinejoin="round"
+        data-flow={active ? "" : undefined}
       />
-      {active && (
-        <path
-          d={d}
-          fill="none"
-          stroke="#ffffff"
-          strokeWidth={1.3}
-          strokeDasharray="6 14"
-          strokeLinecap="round"
-          data-flow=""
-        />
-      )}
     </g>
   );
 }
 
 const BRAND_SWATCHES = [
   { x: 20, y: 21, f: BLUE_TOP, inner: BLUE_INNER, side: BLUE_SIDE, s: BLUE, text: BLUE_TEXT },
-  { x: 41, y: 21, f: "#e0e7ff", inner: "#c7d2fe", side: "#a5b4fc", s: "#6366f1", text: "#4338ca" },
-  { x: 62, y: 21, f: "#d1fae5", inner: "#a7f3d0", side: "#6ee7b7", s: "#10b981", text: "#047857" },
-  { x: 20, y: 41, f: "#cffafe", inner: "#a5f3fc", side: "#67e8f9", s: "#06b6d4", text: "#0e7490" },
-  { x: 41, y: 41, f: "#ffe4e6", inner: "#fecdd3", side: "#fda4af", s: "#f43f5e", text: "#be123c" },
-  { x: 62, y: 41, f: "#e4e4e7", inner: "#d4d4d8", side: "#a1a1aa", s: "#3f3f46", text: "#18181b" },
+  { x: 41, y: 21, f: "var(--sw-indigo-f)", inner: "var(--sw-indigo-inner)", side: "var(--sw-indigo-side)", s: "var(--sw-indigo-s)", text: "var(--sw-indigo-text)" },
+  { x: 62, y: 21, f: "var(--sw-emerald-f)", inner: "var(--sw-emerald-inner)", side: "var(--sw-emerald-side)", s: "var(--sw-emerald-s)", text: "var(--sw-emerald-text)" },
+  { x: 20, y: 41, f: "var(--sw-cyan-f)", inner: "var(--sw-cyan-inner)", side: "var(--sw-cyan-side)", s: "var(--sw-cyan-s)", text: "var(--sw-cyan-text)" },
+  { x: 41, y: 41, f: "var(--sw-rose-f)", inner: "var(--sw-rose-inner)", side: "var(--sw-rose-side)", s: "var(--sw-rose-s)", text: "var(--sw-rose-text)" },
+  { x: 62, y: 41, f: "var(--sw-zinc-f)", inner: "var(--sw-zinc-inner)", side: "var(--sw-zinc-side)", s: "var(--sw-zinc-s)", text: "var(--sw-zinc-text)" },
 ];
 
 /* =====================================================================
@@ -841,7 +835,7 @@ function ProductsScene() {
                   width={30}
                   height={36}
                   rx={7}
-                  fill={active ? "#ffffff" : "#f5f9ff"}
+                  fill={active ? FACE_TOP : CARD_SOFT}
                   stroke={active ? BLUE_TEXT : BLUE}
                   strokeWidth={active ? 1.35 : 0.95}
                   style={{ transition: "fill 160ms ease, stroke 160ms ease, stroke-width 160ms ease" }}
@@ -963,7 +957,7 @@ function WhatsAppScene() {
           d={126}
           h={14}
           r={14}
-          top={hovered === "order" ? "#d6eaff" : BLUE_TOP}
+          top={hovered === "order" ? BLUE_TOP_HOVER : BLUE_TOP}
           side={BLUE_SIDE_DARK}
           stroke={hovered === "order" ? BLUE_TEXT : BLUE}
           dashed
@@ -977,7 +971,7 @@ function WhatsAppScene() {
         <g transform={topMatrix(22, 26, 34, cx, cy)}>
           <path
             d="M40 70 c-10 0 -14 -12 -6 -19 c2 -14 22 -18 30 -6 c14 -2 22 10 16 20 c-2 4 -6 5 -10 5 z"
-            fill={hovered === "order" ? "#b9dbff" : BLUE_INNER}
+            fill={hovered === "order" ? BLUE_INNER_HOVER : BLUE_INNER}
             stroke={hovered === "order" ? BLUE_TEXT : BLUE}
             strokeWidth={1.15}
             strokeDasharray="2.5 2.5"
