@@ -10,6 +10,7 @@ import {
   BLUE_SIDE_DARK,
   BLUE_TEXT,
   BLUE_TOP,
+  CARD_SOFT,
   Callout,
   FACE_SIDE,
   FACE_TOP,
@@ -55,6 +56,7 @@ export function HeroIsoScene({
   const mounted = useRef(false);
 
   // Subtle live internal cycling states for active layers
+  const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
   const [commTick, setCommTick] = useState(0);
   const [waTick, setWaTick] = useState(0);
   const [setupTick, setSetupTick] = useState(0);
@@ -138,7 +140,7 @@ export function HeroIsoScene({
     { dependencies: [activeIdx], scope: wrapRef },
   );
 
-  // Smooth exploded stack parting whenever activeIdx changes
+  // Smooth exploded stack parting whenever activeIdx or hoveredIdx changes
   // Layers ABOVE active (i < activeIdx) lift upward so the active layer is fully visible
   useGSAP(
     () => {
@@ -148,21 +150,24 @@ export function HeroIsoScene({
 
       layerRefs.current.forEach((el, i) => {
         if (!el) return;
-        const targetY = i < activeIdx ? -26 : i === activeIdx ? -6 : 0;
+        const base = i < activeIdx ? -26 : i === activeIdx ? -6 : 0;
+        const hoverBoost =
+          hoveredIdx === i ? (i === activeIdx ? -4 : -8) : 0;
+        const targetY = base + hoverBoost;
         if (!mounted.current || reduced) {
           gsap.set(el, { y: targetY });
         } else {
           gsap.to(el, {
             y: targetY,
-            duration: 0.58,
-            ease: "power3.out",
+            duration: hoveredIdx !== null ? 0.28 : 0.58,
+            ease: hoveredIdx !== null ? "power2.out" : "power3.out",
             overwrite: "auto",
           });
         }
       });
       mounted.current = true;
     },
-    { dependencies: [activeIdx], scope: wrapRef },
+    { dependencies: [activeIdx, hoveredIdx], scope: wrapRef },
   );
 
   const cornerCoords: Array<[number, number]> = [
@@ -173,6 +178,7 @@ export function HeroIsoScene({
   ];
 
   const is = (idx: number) => idx === activeIdx;
+  const isHov = (idx: number) => idx === hoveredIdx;
   const swatch = HERO_SWATCHES[swatchTick];
 
   return (
@@ -229,6 +235,8 @@ export function HeroIsoScene({
           ref={(el) => {
             layerRefs.current[4] = el;
           }}
+          onMouseEnter={() => setHoveredIdx(4)}
+          onMouseLeave={() => setHoveredIdx(null)}
           onClick={() => onSelect(4)}
           className="cursor-pointer"
         >
@@ -240,9 +248,9 @@ export function HeroIsoScene({
             d={D}
             h={H}
             r={14}
-            top={is(4) ? swatch.f : FACE_TOP}
+            top={is(4) ? swatch.f : isHov(4) ? CARD_SOFT : FACE_TOP}
             side={is(4) ? BLUE_SIDE : FACE_SIDE}
-            stroke={is(4) ? swatch.s : LINE}
+            stroke={is(4) || isHov(4) ? swatch.s : LINE}
             dashed={is(4)}
             cx={CX}
             cy={CY}
@@ -320,7 +328,7 @@ export function HeroIsoScene({
             dx={24}
             label="PRO · SSL"
             side="right"
-            active={is(4)}
+            active={is(4) || isHov(4)}
             accentColor={swatch.s}
             accentFill={swatch.f}
             accentText={swatch.text}
@@ -334,6 +342,8 @@ export function HeroIsoScene({
           ref={(el) => {
             layerRefs.current[3] = el;
           }}
+          onMouseEnter={() => setHoveredIdx(3)}
+          onMouseLeave={() => setHoveredIdx(null)}
           onClick={() => onSelect(3)}
           className="cursor-pointer"
         >
@@ -345,9 +355,9 @@ export function HeroIsoScene({
             d={D}
             h={H}
             r={14}
-            top={is(3) ? BLUE_TOP : FACE_TOP}
+            top={is(3) ? BLUE_TOP : isHov(3) ? CARD_SOFT : FACE_TOP}
             side={is(3) ? BLUE_SIDE : FACE_SIDE}
-            stroke={is(3) ? BLUE : LINE}
+            stroke={is(3) || isHov(3) ? BLUE : LINE}
             dashed={is(3)}
             cx={CX}
             cy={CY}
@@ -394,7 +404,7 @@ export function HeroIsoScene({
             dx={-24}
             label="3 STEPS"
             side="left"
-            active={is(3)}
+            active={is(3) || isHov(3)}
           />
         </g>
 
@@ -405,6 +415,8 @@ export function HeroIsoScene({
           ref={(el) => {
             layerRefs.current[2] = el;
           }}
+          onMouseEnter={() => setHoveredIdx(2)}
+          onMouseLeave={() => setHoveredIdx(null)}
           onClick={() => onSelect(2)}
           className="cursor-pointer"
         >
@@ -416,9 +428,9 @@ export function HeroIsoScene({
             d={D}
             h={H}
             r={14}
-            top={is(2) ? BLUE_TOP : FACE_TOP}
+            top={is(2) ? BLUE_TOP : isHov(2) ? CARD_SOFT : FACE_TOP}
             side={is(2) ? BLUE_SIDE_DARK : FACE_SIDE}
-            stroke={is(2) ? BLUE : LINE}
+            stroke={is(2) || isHov(2) ? BLUE : LINE}
             dashed={is(2)}
             cx={CX}
             cy={CY}
@@ -500,7 +512,7 @@ export function HeroIsoScene({
             dx={24}
             label="WHATSAPP"
             side="right"
-            active={is(2)}
+            active={is(2) || isHov(2)}
           />
         </g>
 
@@ -511,6 +523,8 @@ export function HeroIsoScene({
           ref={(el) => {
             layerRefs.current[1] = el;
           }}
+          onMouseEnter={() => setHoveredIdx(1)}
+          onMouseLeave={() => setHoveredIdx(null)}
           onClick={() => onSelect(1)}
           className="cursor-pointer"
         >
@@ -522,9 +536,9 @@ export function HeroIsoScene({
             d={D}
             h={H}
             r={14}
-            top={is(1) ? BLUE_TOP : FACE_TOP}
+            top={is(1) ? BLUE_TOP : isHov(1) ? CARD_SOFT : FACE_TOP}
             side={is(1) ? BLUE_SIDE : FACE_SIDE}
-            stroke={is(1) ? BLUE : LINE}
+            stroke={is(1) || isHov(1) ? BLUE : LINE}
             dashed={is(1)}
             cx={CX}
             cy={CY}
@@ -604,7 +618,7 @@ export function HeroIsoScene({
             dx={-24}
             label="0% FEE"
             side="left"
-            active={is(1)}
+            active={is(1) || isHov(1)}
           />
         </g>
 
@@ -615,6 +629,8 @@ export function HeroIsoScene({
           ref={(el) => {
             layerRefs.current[0] = el;
           }}
+          onMouseEnter={() => setHoveredIdx(0)}
+          onMouseLeave={() => setHoveredIdx(null)}
           onClick={() => onSelect(0)}
           className="cursor-pointer"
         >
@@ -626,9 +642,9 @@ export function HeroIsoScene({
             d={D}
             h={H}
             r={14}
-            top={is(0) ? BLUE_TOP : FACE_TOP}
+            top={is(0) ? BLUE_TOP : isHov(0) ? CARD_SOFT : FACE_TOP}
             side={is(0) ? BLUE_SIDE : FACE_SIDE}
-            stroke={is(0) ? BLUE : LINE}
+            stroke={is(0) || isHov(0) ? BLUE : LINE}
             dashed={is(0)}
             cx={CX}
             cy={CY}
@@ -702,7 +718,7 @@ export function HeroIsoScene({
             dx={24}
             label="৳0 · FREE"
             side="right"
-            active={is(0)}
+            active={is(0) || isHov(0)}
           />
         </g>
       </svg>
